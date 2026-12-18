@@ -1,0 +1,150 @@
+/* Após o login o Streamlit mantém a entrada na tela, sem o CSS dela, até o painel carregar. */
+.st-key-cdmi_entrada, .cdmi-entry-scene { display: none !important; }
+[data-testid="stAppDeployButton"] { display: none; }
+[data-testid="stMainBlockContainer"] { padding-top: 2.5rem; }
+[data-testid="stMetric"] { padding: .35rem 0 .65rem; }
+.section-label { border-bottom: 1px solid currentColor; border-bottom-color: color-mix(in srgb, currentColor 18%, transparent); padding-bottom: .45rem; margin: 0; font-size: 1.1rem; font-weight: 600; }
+[data-testid="stMetricValue"] { font-size: 1.45rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+[data-testid="stMetricValue"] > div, [data-testid="stMetricLabel"] p { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; }
+
+[data-testid="stSidebar"]:has(.st-key-cdmi_menu) {
+  width: 18rem !important;
+  min-width: 18rem !important;
+  max-width: min(18rem, 95vw) !important;
+}
+[data-testid="stSidebar"]:has(.st-key-menu_compacto) {
+  width: 5rem !important;
+  min-width: 5rem !important;
+  max-width: 5rem !important;
+}
+[data-testid="stSidebar"]:has(.st-key-cdmi_menu) [data-testid="stSidebarContent"] { padding-inline: 0; overflow-x: hidden; scrollbar-width: none; }
+[data-testid="stSidebar"]:has(.st-key-cdmi_menu) [data-testid="stSidebarUserContent"] { width: 100%; box-sizing: border-box; padding: .85rem 1rem 1rem; }
+[data-testid="stSidebar"]:has(.st-key-menu_compacto) [data-testid="stSidebarUserContent"] { padding-inline: .5rem; }
+.st-key-cdmi_menu [data-testid="stVerticalBlock"] { gap: .28rem; }
+.st-key-menu_compacto [data-testid="stVerticalBlock"] { gap: .14rem; }
+.st-key-menu_compacto .st-key-cdmi_periodo { margin-block: .15rem; }
+.st-key-cdmi_marca { display: grid; grid-template-columns: 3.5rem 1fr; gap: .5rem; align-items: center; }
+.st-key-cdmi_marca .logo-seara { width: 3.5rem; height: auto; display: block; }
+.st-key-cdmi_marca strong { font-size: .96rem; line-height: 1.22; }
+.st-key-cdmi_controles button, .st-key-cdmi_paginas button {
+  min-height: 2.5rem;
+  justify-content: flex-start;
+  text-align: left;
+  gap: .55rem;
+}
+.st-key-cdmi_controles button:focus-visible, .st-key-cdmi_paginas button:focus-visible { outline-offset: -2px; }
+.st-key-cdmi_paginas button[kind="tertiary"]:hover { background: color-mix(in srgb, currentColor 9%, transparent); }
+.st-key-cdmi_periodo { margin: .4rem 0 .6rem; }
+.st-key-cdmi_periodo [data-testid="stCaptionContainer"] { font-variant-numeric: tabular-nums; text-align: center; }
+.st-key-menu_compacto .st-key-cdmi_periodo [data-testid="stCaptionContainer"] p { font-size: .68rem; line-height: 1.3; }
+.cdmi-grupo { margin: .6rem 0 .1rem; padding-inline: .75rem; font-size: .75rem; font-weight: 600; opacity: .72; }
+.st-key-menu_compacto .cdmi-grupo { height: 1px; margin: .3rem .5rem; padding: 0; overflow: hidden; color: transparent; background: rgb(128 128 128 / .35); opacity: 1; }
+[data-testid="stSidebar"]:has(.st-key-menu_compacto) .st-key-cdmi_marca strong { position: absolute; clip-path: inset(50%); overflow: hidden; width: 1px; height: 1px; }
+[data-testid="stSidebar"]:has(.st-key-menu_compacto) .st-key-cdmi_marca { display: flex; justify-content: center; }
+[data-testid="stSidebar"]:has(.st-key-menu_compacto) .st-key-cdmi_marca .logo-seara { width: 2.65rem; }
+.st-key-menu_compacto :is(.st-key-cdmi_controles, .st-key-cdmi_paginas, .st-key-cdmi_sair) button { justify-content: center; padding-inline: .35rem; gap: 0; }
+.st-key-menu_compacto :is(.st-key-cdmi_controles, .st-key-cdmi_paginas, .st-key-cdmi_sair) button [data-testid="stMarkdownContainer"] {
+  position: absolute;
+  inset: 0 auto auto 0;
+  clip-path: inset(50%);
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+}
+body:has([data-testid="stSidebar"]:hover .st-key-menu_compacto, .st-key-menu_compacto button:focus-visible) [role="tooltip"] { translate: calc(100% + 1.25rem) 0; }
+.st-key-cdmi_tema { margin-top: .45rem; border-top: 1px solid color-mix(in srgb, currentColor 18%, transparent); padding-top: .45rem; }
+
+@media (min-width: 769px) {
+  [data-testid="stSidebar"]:has(.st-key-cdmi_menu) [data-testid="stSidebarHeader"] { display: none; }
+}
+@media (max-width: 900px) {
+  [data-testid="stMain"] [data-testid="stHorizontalBlock"] { flex-wrap: wrap; }
+  [data-testid="stMain"] [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] { min-width: calc(50% - 1rem); flex: 1 1 45%; }
+}
+@media (max-width: 580px) {
+  [data-testid="stMain"] [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] { min-width: calc(50% - .5rem); flex: 1 1 45%; }
+  [data-testid="stMetricValue"] { font-size: 1.2rem; }
+}
+
+
+
+@media (max-width: 768px) {
+  [data-testid="stSidebar"][aria-expanded="false"]:has(.st-key-cdmi_menu) { visibility: hidden; }
+}
+/* The native running indicator provides the lifecycle for the CSS spinner. */
+[data-testid="stStatusWidget"]:has(button) > * {
+  display: none;
+}
+[data-testid="stStatusWidget"]:has(button)::before {
+  content: "";
+  inline-size: .95rem;
+  block-size: .95rem;
+  border: 2px solid color-mix(in srgb, currentColor 24%, transparent);
+  border-top-color: currentColor;
+  border-radius: 50%;
+  animation: cdmi-loading .75s linear infinite;
+}
+[data-testid="stStatusWidget"]:has(button)::after {
+  content: "Carregando…";
+  font-size: .84rem;
+}
+[data-testid="stStatusWidget"]:has(button) {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+}
+@keyframes cdmi-loading { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  [data-testid="stStatusWidget"]:has(button)::before { animation: none; }
+}
+.st-key-overview_kpis [data-testid="stMetric"] { padding-block: .15rem .25rem; }
+.st-key-overview_kpis [data-testid="stMetricValue"] { font-size: 1.18rem; font-weight: 600; }
+
+:is(.st-key-overview_gauges_charts,.st-key-tab_audit_gauges_charts) { max-width: 60rem; margin-inline: auto; }
+@media (max-width: 640px) {
+  [data-testid="stMain"] :is(.st-key-overview_gauges_charts,.st-key-tab_audit_gauges_charts,.st-key-overview_rankings_charts,.st-key-overview_financial_charts,.st-key-tab_audit_rankings_charts,.st-key-tab_audit_financial_charts,.st-key-overview_adherence_charts,.st-key-overview_cold_charts,.st-key-tab_adherence_charts,.st-key-tab_cold_charts)
+  [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] { min-width: 100%; flex-basis: 100%; }
+}
+
+.st-key-menu_compacto :is(.st-key-cdmi_tema, .st-key-cdmi_periodo) [data-testid="stMarkdownContainer"] {
+  position: absolute;
+  inset: 0 auto auto 0;
+  clip-path: inset(50%);
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+}
+.st-key-menu_compacto :is(.st-key-cdmi_tema, .st-key-cdmi_periodo) [data-testid="stPopoverButton"] {
+  position: relative;
+  display: flex;
+  width: 2.75rem;
+  min-height: 2.75rem;
+  justify-content: center;
+  margin-inline: auto;
+  padding: 0;
+  gap: 0;
+}
+.st-key-menu_compacto :is(.st-key-cdmi_tema, .st-key-cdmi_periodo) [data-testid="stPopoverButton"] > div:has(svg) { display: none; }
+body.cdmi-theme-changing :is([data-testid="stMainMenuPopover"], [data-baseweb="modal"], [data-baseweb="popover"]:has([role="listbox"])) {
+  opacity: 0 !important;
+  pointer-events: none;
+}
+.report-kpis { display: grid; grid-template-columns: repeat(auto-fit,minmax(112px,1fr)); gap: .4rem; }
+.report-kpi { display: flex; flex-direction: column; justify-content: center; gap: .18rem; min-width: 0; padding: .32rem .45rem; border: 1px solid color-mix(in srgb,currentColor 20%,transparent); border-radius: .32rem; font-size: .77rem; line-height: 1.2; }
+.report-kpi .kpi-value { display:flex; align-items:baseline; gap:.25rem; flex-wrap:wrap; }
+.report-kpi strong { font-size: 1.14rem; line-height: 1.12; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.report-kpi .kpi-unit { font-size: .72em; white-space: nowrap; }
+.report-kpi .target { padding: 1px .25rem; border-radius: .2rem; font-size: .68rem; white-space:nowrap; background: color-mix(in srgb,currentColor 9%,transparent); }
+.report-kpi .target.below { text-decoration: underline dotted; text-underline-offset:.16em; }
+.st-key-overview_kpis [data-testid="stExpanderDetails"] { padding: .45rem .65rem; }
+.chart-title { text-align: center; font-size: 1rem; font-weight: 600; margin: 0; }
+.chart-title-left { text-align: left; }
+.st-key-menu_compacto :is(.st-key-cdmi_tema, .st-key-cdmi_periodo) [data-testid="stPopoverButton"] { border-color: transparent; }
+
+/* O balão de célula da tabela não acompanha a rolagem: fica invisível, mas segue focado para o Ctrl+C. */
+#portal [id^="gdg-overlay-"] { opacity: 0; pointer-events: none; }
+
+/* Contraste AA nas legendas e foco visível no teclado */
+[data-testid="stCaptionContainer"], [data-testid="stCaptionContainer"] p { color: #3f5563; opacity: 1; }
+:is(button, [role="tab"], summary, input, [data-baseweb="select"]):focus-visible { outline: 2px solid #172e3a; outline-offset: 2px; }
+button[kind="primary"]:focus-visible { outline-color: #fff; }

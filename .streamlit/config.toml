@@ -1,0 +1,21 @@
+[server]
+address = "127.0.0.1"
+headless = true
+fileWatcherType = "none"
+maxUploadSize = 300
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+font = "sans serif"
+headingFontSizes = ["2rem", "1.4rem", "1.15rem", "1rem", "0.95rem", "0.9rem"]
+baseRadius = "0.35rem"
+
+# Só tema cinza claro: com [theme.dark] o Streamlit seguiria o modo escuro do Windows/navegador.
+primaryColor = "#006862"
+backgroundColor = "#e5e8eb"
+secondaryBackgroundColor = "#f4f6f7"
+textColor = "#172e3a"
+borderColor = "#5f6f7a"
+showWidgetBorder = true

@@ -1,0 +1,13 @@
+# dados e segredos
+data/
+config_local.json
+logs/
+CONCILIACAO_*.csv
+VALIDACAO_DADOS_REAIS.json
+TESTES_COMPLEMENTARES.json
+# ambiente e backups manuais
+.venv/
+__pycache__/
+*.pyc
+backup_*/
+*.lnk
